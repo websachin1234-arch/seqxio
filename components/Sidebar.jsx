@@ -2,36 +2,24 @@
 
 import { useEffect } from "react";
 import Image from "next/image";
-import {
-  DashboardIcon,
-  TasksIcon,
-  CalendarIcon,
-  AnalyticsIcon,
-  ReportsIcon,
-  TeamIcon,
-  SettingsIcon,
-  HelpIcon,
-  LogoutIcon,
-  GearCircleIcon,
-  CloseIcon,
-} from "./common/Icons";
+import Icons from "./common/Icons";
 
 const menu = [
-  { label: "Dashboard", Icon: DashboardIcon, active: true },
-  { label: "Tasks", Icon: TasksIcon, badge: "12+" },
-  { label: "Calendar", Icon: CalendarIcon },
-  { label: "Analytics", Icon: AnalyticsIcon },
-  { label: "Reports", Icon: ReportsIcon },
-  { label: "Team", Icon: TeamIcon },
+  { label: "Dashboard", icon: "dashboard", active: true },
+  { label: "Tasks", icon: "tasks", badge: "12+" },
+  { label: "Calendar", icon: "calendar" },
+  { label: "Analytics", icon: "analytics" },
+  { label: "Reports", icon: "reports" },
+  { label: "Team", icon: "team" },
 ];
 
 const general = [
-  { label: "Settings", Icon: SettingsIcon },
-  { label: "Help", Icon: HelpIcon },
-  { label: "Logout", Icon: LogoutIcon },
+  { label: "Settings", icon: "settings" },
+  { label: "Help", icon: "help" },
+  { label: "Logout", icon: "logout" },
 ];
 
-const NavItem = ({ label, Icon, active, badge, onClose }) => (
+const NavItem = ({ label, icon, active, badge, onClose }) => (
   <li className="relative">
     {active && (
       <span className="absolute -left-5.5 top-1/2 h-10 w-2.25 -translate-y-1/2 rounded-r-full bg-gg1" />
@@ -45,7 +33,7 @@ const NavItem = ({ label, Icon, active, badge, onClose }) => (
       }`}
     >
       <span className="flex h-6.5 w-6.5 shrink-0 items-center justify-center">
-        <Icon />
+        <Icons icon={icon} />
       </span>
       <span>{label}</span>
       {badge && (
@@ -105,7 +93,7 @@ const SideBar = ({ open, onClose }) => {
           aria-label="Close menu"
           className="focus-ring absolute right-4 top-4 rounded-full p-1 text-dark-green lg:hidden"
         >
-          <CloseIcon />
+         <Icons icon="close" />
         </button>
 
         <a href="">
@@ -140,7 +128,7 @@ const SideBar = ({ open, onClose }) => {
         </nav>
 
         <div className="mt-8 sidebar-download rounded-15 bg-black max-w-54 w-full bg-cover bg-center p-4 text-white">
-          <GearCircleIcon className="h-6 w-6 text-white" />
+          <Icons icon="gear-circle" className="h-6 w-6" />
           <p className="mt-2 text-[17px] leading-120 font-light">
             <span className="font-semibold">Download</span> our
             <br />
