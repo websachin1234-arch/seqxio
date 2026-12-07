@@ -271,6 +271,7 @@ const Icons = ({ icon, className }) => {
       </svg>
     ),
   };
+  
 
   return icons[icon];
 };

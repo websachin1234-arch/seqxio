@@ -2,54 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import Icons from "./common/Icons";
 
-const ChevronDownIcon = ({ className = "h-4 w-4" }) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M4 6L8 10L12 6"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const ChevronLeftIcon = ({ className = "h-4 w-4" }) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M10 4L6 8L10 12"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const ChevronRightIcon = ({ className = "h-4 w-4" }) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden="true">
-    <path
-      d="M6 4L10 8L6 12"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-  </svg>
-);
-
-const CloseSquareIcon = ({ className = "h-6 w-6" }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-    <rect width="24" height="24" rx="4" fill="#FF2D3A" />
-    <path
-      d="M7 7L17 17M17 7L7 17"
-      stroke="white"
-      strokeWidth="2"
-      strokeLinecap="round"
-    />
-  </svg>
-);
 
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const MONTHS = [
@@ -112,7 +66,7 @@ function NoteModal({ dateKey, initialNote, onSave, onClose }) {
             aria-label="Close"
             className="focus-ring shrink-0 cursor-pointer rounded-5"
           >
-            <CloseSquareIcon className="h-6 w-6" />
+            <Icons icon="close-square" className="h-6 w-6" />
           </button>
         </div>
 
@@ -251,11 +205,12 @@ export default function CalendarCard() {
             className="focus-ring flex items-center gap-1.5 rounded-5 text-[17px] font-medium leading-100 sm:text-[18px]"
           >
             {MONTHS[month]} {year}
-            <ChevronDownIcon
-              className={`h-4 w-4 transition-transform ${
-                pickerOpen ? "rotate-180" : ""
-              }`}
-            />
+            <Icons
+  icon="chevron-down"
+  className={`h-4 w-4 transition-transform ${
+    pickerOpen ? "rotate-180" : ""
+  }`}
+/>
           </button>
 
           {pickerOpen && (
@@ -267,7 +222,7 @@ export default function CalendarCard() {
                   aria-label="Previous year"
                   className="focus-ring flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-200"
                 >
-                  <ChevronLeftIcon />
+                 <Icons icon="chevron-left" />
                 </button>
 
                 <span className="text-[16px] font-semibold">{pickerYear}</span>
@@ -278,7 +233,7 @@ export default function CalendarCard() {
                   aria-label="Next year"
                   className="focus-ring flex h-8 w-8 items-center justify-center rounded-full hover:bg-gray-200"
                 >
-                  <ChevronRightIcon />
+                 <Icons icon="chevron-right" />
                 </button>
               </div>
 

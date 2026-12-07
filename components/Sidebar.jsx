@@ -40,7 +40,7 @@ const NavItem = ({
         onClose?.();
       }}
       aria-current={active ? "page" : undefined}
-      className={`focus-ring w-full flex items-center gap-3 rounded-10 py-1.25 text-left text-[20px] xl:leading-6 leading-100 transition-colors hover:text-dark-green ${
+      className={`focus-ring cursor-pointer w-full flex items-center gap-3 rounded-10 py-1.25 text-left text-[20px] xl:leading-6 leading-100 transition-colors hover:text-dark-green ${
         active ? "font-medium text-black" : "text-light-emerald"
       }`}
     >

@@ -1,18 +1,18 @@
-
 "use client";
 
 import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { Plus } from "lucide-react";
 
-import Sidebar from "../components/Sidebar";
-import Topbar from "../components/Topbar";
-import StatsCards from "../components/StatsCards";
-import ProjectProgress from "../components/ProjectProgress";
-import MapCard from "../components/MapCard";
-import RoadsCard from "../components/RoadsCard";
-import CalendarCard from "../components/CalendarCard";
-import RecentPhotos from "../components/RecentPhotos";
-import TimeTracker from "../components/TimeTracker";
+import Sidebar from "../../components/Sidebar";
+import Topbar from "../../components/Topbar";
+import StatsCards from "../../components/StatsCards";
+import ProjectProgress from "../../components/ProjectProgress";
+import MapCard from "../../components/MapCard";
+import RoadsCard from "../../components/RoadsCard";
+import CalendarCard from "../../components/CalendarCard";
+import RecentPhotos from "../../components/RecentPhotos";
+import TimeTracker from "../../components/TimeTracker";
 
 const sectionDetails = {
   Tasks: {
@@ -67,10 +67,23 @@ function SectionView({ title, description, message }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeItem, setActiveItem] = useState("Dashboard");
+
+  const pathname = usePathname();
+  const router = useRouter();
+
+  const pageName = pathname.replace("/", "");
+
+  let activeItem = "Dashboard";
+  if (pageName !== "") {
+    activeItem = pageName.charAt(0).toUpperCase() + pageName.slice(1);
+  }
 
   const handleNavigation = (item) => {
-    setActiveItem(item);
+    if (item === "Dashboard") {
+      router.push("/");
+    } else {
+      router.push("/" + item.toLowerCase());
+    }
   };
 
   const renderContent = () => {
@@ -92,12 +105,12 @@ export default function Home() {
 
               <div className="flex w-full shrink-0 flex-wrap gap-2 sm:w-auto sm:gap-3">
 
-                <button className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 text-sm font-medium text-white transition hover:brightness-125 sm:h-12 sm:flex-none sm:min-w-36 sm:text-base">
+                <button className="flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full bg-brand px-4 text-sm font-medium text-white transition-all duration-300 hover:brightness-125 cursor-pointer  sm:h-12 sm:flex-none sm:min-w-36 sm:text-base">
                   <Plus size={16} />
                   Add Project
                 </button>
 
-                <button className="h-11 min-w-0 flex-1 rounded-full border border-brand bg-white px-4 text-sm font-medium text-brand transition hover:bg-brand hover:text-white sm:h-12 sm:flex-none sm:min-w-32 sm:text-base">
+                <button className="h-11 min-w-0 flex-1 rounded-full border border-brand bg-white px-4 text-sm font-medium text-brand  hover:bg-brand hover:text-white sm:h-12 sm:flex-none sm:min-w-32 sm:text-base cursor-pointer transition-all duration-200">
                   Import Data
                 </button>
 
@@ -108,35 +121,35 @@ export default function Home() {
 
               <StatsCards />
 
-              <section className="mt-3 grid min-w-0 grid-cols-1 gap-4 2xl:grid-cols-[minmax(0,1fr)_minmax(260px,24%)]">
+              <section className="mt-3 grid min-w-0 grid-cols-1 gap-4 min-[1400px]:grid-cols-[minmax(0,1fr)_minmax(260px,24%)]">
 
-                <div className="grid min-w-0 grid-cols-1 gap-x-3.5 gap-y-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                <div className="grid min-w-0 grid-cols-1 gap-x-3.5 gap-y-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] min-[1400px]:grid-rows-[249px_335px]">
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 *:h-full">
                     <ProjectProgress />
                   </div>
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 *:h-full">
                     <MapCard />
                   </div>
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 *:h-full">
                     <CalendarCard />
                   </div>
 
-                  <div className="min-w-0">
+                  <div className="min-w-0 *:h-full">
                     <RecentPhotos />
                   </div>
 
                 </div>
 
-                <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 2xl:flex 2xl:flex-col">
+                <div className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2 min-[1400px]:flex min-[1400px]:flex-col">
 
-                  <div className="min-h-65 min-w-0 2xl:flex-1">
+                  <div className="min-h-65 min-w-0 min-[1400px]:h-89 min-[1400px]:*:h-full">
                     <RoadsCard />
                   </div>
 
-                  <div className="min-h-48.75 min-w-0">
+                  <div className="min-h-48.75 min-w-0 min-[1400px]:flex-1 *:h-full">
                     <TimeTracker />
                   </div>
 
